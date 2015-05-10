@@ -1072,7 +1072,7 @@ $ssdb_handle->geo_set('geo_test', 'b', 31.196456, 121.515778);
 
 *member*
 #####return#####
-long
+array
 ```php
 $ssdb_handle->geo_get('geo_test', 'b');
 ```
