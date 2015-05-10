@@ -107,6 +107,7 @@
    * [geo_set](#geo_set)
    * [geo_get](#geo_get)
    * [geo_neighbour] (#geo_neighbour)
+
     -----
 
 #install
