@@ -1084,9 +1084,12 @@ $ssdb_handle->geo_get('geo_test', 'b');
 *member*
 
 *radius_meters*
+
+*limit*
 #####return#####
 array
 ```php
 $ssdb_handle->geo_neighbour('geo_test', 'b', 1000);
+$ssdb_handle->geo_neighbour('geo_test', 'b', 1000, 3);
 ```
 
