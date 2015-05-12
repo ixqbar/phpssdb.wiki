@@ -1085,7 +1085,11 @@ $ssdb_handle->geo_get('geo_test', 'b');
 
 *radius_meters*
 
-*limit*
+*return_limit*
+default all
+
+*zscan_limit*
+default 2000
 #####return#####
 array
 ```php
