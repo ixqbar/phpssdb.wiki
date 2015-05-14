@@ -107,6 +107,8 @@
    * [geo_set](#geo_set)
    * [geo_get](#geo_get)
    * [geo_neighbour] (#geo_neighbour)
+   * [geo_del] (#geo_del)
+   * [geo_clear] (#geo_clear)
 
     -----
 
@@ -1095,5 +1097,25 @@ array
 ```php
 $ssdb_handle->geo_neighbour('geo_test', 'b', 1000);
 $ssdb_handle->geo_neighbour('geo_test', 'b', 1000, 3);
+```
+
+# geo_del
+#####params#####
+*key*
+
+*member*
+#####return#####
+boolean
+```php
+$ssdb_handle->geo_del('geo_test', 'b');
+```
+
+# geo_clear
+#####params#####
+*key*
+#####return#####
+boolean
+```php
+$ssdb_handle->geo_del('geo_test');
 ```
 
