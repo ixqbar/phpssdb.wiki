@@ -8,7 +8,7 @@
 1. [common]
    * [install](#install)
    * [usage] (#usage)
-   * [connect/pconnect](#connect)
+   * [connect/pconnect](#connect-pconnnect)
    * [option](#option)
    * [auth](#auth)
    * [ping](#ping)
