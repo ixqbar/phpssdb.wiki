@@ -791,7 +791,7 @@ $ssdb_handle->hexists('news', 'top'); //false
 #####return#####
 long
 ```
-$ssdb_handle->hexists('news');//1
+$ssdb_handle->hsize('news');//1
 ```
 
 #hlist hrlist
