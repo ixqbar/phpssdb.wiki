@@ -16,6 +16,7 @@
    * [dbsize](#dbsize)
    * [request](#request)
    * [read/write](#read-write)
+   * [info] (#info)
 2. [string]
    * [set](#set)
    * [setx](#set)
@@ -237,6 +238,15 @@ var_dump($read_buf);
 ```
 $ssdb_handle->set('name', 'xingqiba');
 $ssdb_handle->set('blog', 'http://xingqiba.sinaapp.com/', 3600);
+```
+
+#info
+####params####
+void
+####return####
+array
+```
+$ssdb_handle->info();
 ```
 
 #get
