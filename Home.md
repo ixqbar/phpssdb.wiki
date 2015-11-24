@@ -110,6 +110,7 @@
    * [geo_neighbour] (#geo_neighbour)
    * [geo_del] (#geo_del)
    * [geo_clear] (#geo_clear)
+   * [geo_distance] (#geo_distance)
 
     -----
 
