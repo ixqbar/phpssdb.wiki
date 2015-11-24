@@ -1124,9 +1124,22 @@ $ssdb_handle->geo_del('geo_test', 'b');
 # geo_clear
 #####params#####
 *key*
+
 #####return#####
 boolean
 ```php
 $ssdb_handle->geo_del('geo_test');
 ```
 
+# geo_distance
+#####params#####
+*key*
+
+*member*
+
+*member*
+#####return#####
+double
+```php
+$ssdb_handle->geo_distance('geo_test', 'a', 'b');
+```
