@@ -108,6 +108,7 @@
    * [geo_clear] (#geo_clear)
    * [geo_distance] (#geo_distance)
    * [geo_radius] (#geo_radius)
+
     -----
 
 #install
