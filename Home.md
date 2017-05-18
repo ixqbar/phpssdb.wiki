@@ -1,9 +1,9 @@
-#目录
+# 目录
 
 -----
 1. [common]
    * [install](#install)
-   * [usage] (#usage)
+   * [usage](#usage)
    * [connect/pconnect](#connect-pconnect)
    * [option](#option)
    * [auth](#auth)
@@ -12,7 +12,7 @@
    * [dbsize](#dbsize)
    * [request](#request)
    * [read/write](#read-write)
-   * [info] (#info)
+   * [info](#info)
 2. [string]
    * [set](#set)
    * [setx](#set)
@@ -103,11 +103,11 @@
 6. [geo]
    * [geo_set](#geo_set)
    * [geo_get](#geo_get)
-   * [geo_neighbour] (#geo_neighbour)
-   * [geo_del] (#geo_del)
-   * [geo_clear] (#geo_clear)
-   * [geo_distance] (#geo_distance)
-   * [geo_radius] (#geo_radius)
+   * [geo_neighbour](#geo_neighbour)
+   * [geo_del](#geo_del)
+   * [geo_clear](#geo_clear)
+   * [geo_distance](#geo_distance)
+   * [geo_radius](#geo_radius)
 
     -----
 
