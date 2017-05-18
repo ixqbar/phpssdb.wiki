@@ -111,7 +111,7 @@
 
     -----
 
-#install
+# install
 ```
 phpize
 ./configure [--with-php-config=YOUR_PHP_CONFIG_PATH] [--enable-ssdb-igbinary] 
@@ -119,7 +119,7 @@ make
 make install
 ```
 
-#usage
+# usage
 ```
 $ssdb_handle = new SSDB(); 
 //可省略connect方法使用$ssdb_handle = new SSDB('127.0.0.1', 8888); 
@@ -129,8 +129,8 @@ $ssdb_handle->get('ssdb_version');
 ```
 * 本扩展支持的所有命令如果返回为NULL，代表可能的错误为命令参数错误、连接中断、服务器返回失败、客户端发送失败等
 
-#connect pconnect
-#####params#####
+# connect pconnect
+##### params #####
 *host* string 主机
 
 *port* long 端口
@@ -140,14 +140,14 @@ $ssdb_handle->get('ssdb_version');
 *persistent_id* 用于长连接
 
 *retry_interval*  重连间隔 单位毫秒
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->connect("127.0.0.1", 8888);
 ```
 
-#option
-#####params#####
+# option
+##### params #####
 *option_name*   
 * SSDB::OPT_PREFIX
 * SSDB::OPT_READ_TIMEOUT 
@@ -159,7 +159,7 @@ SSDB::SERIALIZER_PHP
 SSDB::SERIALIZER_IGBINARY(需要编译开启)三种模式，默认无
 
 *option_value* 
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->option(SSDB::OPT_READ_TIMEOUT, 15); //设置读取超时时间，单位秒
@@ -168,46 +168,46 @@ $ssdb_handle->option(SSDB::OPT_PREFIX, 'test_'); //设置key前缀
 $ssdb_handle->option(SSDB::OPT_SERIALIZER, SSDB::SERIALIZER_PHP);
 ```
 
-#auth
-#####params####
+# auth
+##### params ####
 *password*
-#####return####
+##### return ####
 bool
 ```
 $ssdb_handle->auth('your_auth_password');
 ```
 
-#ping
-#####params####
+# ping
+##### params ####
 *void*
-#####return####
+##### return ####
 bool
 ```
 $ssdb_handle->ping();
 ```
 
-#version
-#####params####
+# version
+##### params ####
 *void*
-#####return####
+##### return ####
 string or NULL
 ```
 $ssdb_handle->version(); //ssdb-server版本>=1.9.0
 ```
 
-#dbsize
-#####params####
+# dbsize
+##### params ####
 *void*
-#####return####
+##### return ####
 long
 ```
 $ssdb_handle->dbsize();
 ```
 
-#request
-#####params####
+# request
+##### params ####
 *params*
-#####return####
+##### return ####
 array
 ```
 $ssdb_handle->request('multi_hset', 'info', 'name', 'xingqiba', 'version', '1.0.0'); //array(2)
@@ -223,43 +223,43 @@ $read_buf = $socket_handle->read(100); //读取指定长度字符串，默认阻
 var_dump($read_buf);
 ```
 
-#set
-#####params#####
+# set
+##### params #####
 *key*
 
 *key_value*
 
 *expire*  选填参数 过期时间（单位秒） 填充时等价于setx
-#####return#####
+##### return #####
 成功true,失败false
 ```
 $ssdb_handle->set('name', 'xingqiba');
 $ssdb_handle->set('blog', 'http://xingqiba.sinaapp.com/', 3600);
 ```
 
-#info
-####params####
+# info
+#### params ####
 void
-####return####
+#### return ####
 array
 ```
 $ssdb_handle->info();
 ```
 
-#get
-#####params#####
+# get
+##### params #####
 *key*
-#####return#####
+##### return #####
 key存在返回对应value,否则返回NULL
 ```
 $ssdb_handle->get('name'); //xingqiba
 $ssdb_handle->get('blog'); //http://xingqiba.sinaapp.com/ or NULL
 ```
 
-#getset
-#####params#####
+# getset
+##### params #####
 *key*
-#####return#####
+##### return #####
 key存在返回对应之前value,否则返回NULL
 ```
 $ssdb_handle->getset('name', 'i am xingqiba'); //xingqiba
@@ -267,73 +267,73 @@ $ssdb_handle->get('name'); //i am xingqiba
 $ssdb_handle-> getset('none'); //NULL
 ```
 
-#del
-#####params#####
+# del
+##### params #####
 *key*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->del('none'); //true
 ```
 
-#incr
-#####params#####
+# incr
+##### params #####
 *key*
 
 *incr_num* 可选 默认1
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->incr('hits', 1); //1
 $ssdb_handle->incr('hits', 1); //2
 ```
 
-#exists
-#####params#####
+# exists
+##### params #####
 *key*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle-> exists('none'); //false
 ```
 
-#setnx
-#####params#####
+# setnx
+##### params #####
 *key*
 
 *key_value*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->setnx('name', 'xingqiba'); //false
 ```
 
-#expire
-#####params#####
+# expire
+##### params #####
 *key*
 
 *timeout*  单位 秒
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->expire('name', 60); //true
 $ssdb_handle->expire('none', 60); //false
 ```
 
-#ttl
-#####params#####
+# ttl
+##### params #####
 *key*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->ttl('name'); //60
 $ssdb_handle->ttl('none'); //0
 ```
 
-#strlen
-#####params#####
+# strlen
+##### params #####
 *key*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->set('versoion', '0.0.0');
@@ -341,78 +341,78 @@ $ssdb_handle->strlen('versoion'); //5
 $ssdb_handle->strlen('none'); //0
 ```
 
-#setbit
-#####params#####
+# setbit
+##### params #####
 *key*
 
 *offset*
 
 *value* 0 or 1
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->setbit('onlinue_num', 0, 1);
 ```
 
-#getbit
-#####params#####
+# getbit
+##### params #####
 *key*
 
 *offset*
-#####return#####
+##### return #####
 0 or 1
 ```
 $ssdb_handle->getbit('onlinue_num', 0);//1
 ```
 
-#countbit
-#####params#####
+# countbit
+##### params #####
 *key*
 
 *start* 可选
 
 *size* 可选
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->countbit('onlinue_num', 0);
 ```
 
-#substr
-#####params#####
+# substr
+##### params #####
 *key*
 
 *start* 可选
 
 *size* 可选
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->substr('name');
 ```
 
-#keys
-#####params#####
+# keys
+##### params #####
 *key_start_name* 可传递空 -inf
 
 *key_end_name* 可传递空 +inf
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->keys('', '', 100);
 ```
 * 返回(key_start_name, key_end_name]的key数组
 
-#scan rscan
-#####params#####
+# scan rscan
+##### params #####
 *key_start_name* 可传递空 -inf
 
 *key_end_name* 可传递空 +inf
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->scan('', '', 100);
@@ -420,102 +420,102 @@ $ssdb_handle->rscan('', '', 100);
 ```
 * 返回(key_start_name, key_end_name]的key-value数组
 
-#multi_set
-#####params#####
+# multi_set
+##### params #####
 *key_var_arr*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->multi_set(array('name' => 'xingqiba', 'blog' => 'http://xingqiba.sinaapp.com/'));
 ```
 
-#multi_get
-#####params#####
+# multi_get
+##### params #####
 *key_arr*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->multi_get(array('name', 'xingqiba', 'none')); // array('name' => 'xingqiba', 'blog' => 'http://xingqiba.sinaapp.com/')
 ```
 * 如果某个key不存在, 则它不会出现在返回数组中
 
-#multi_del
-#####params#####
+# multi_del
+##### params #####
 *key_arr*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->multi_del(array('name', 'none')); //1
 ```
 
-#zdel
-#####params#####
+# zdel
+##### params #####
 *key*
 
 *member*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->zdel('login', 'zhangsan');
 ```
 
-#zset
-#####params#####
+# zset
+##### params #####
 *key*
 
 *member*
 
 *score* ssdb仅支持整数
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->zset('login', 'zhangsan', 1);
 ```
 
-#zget
-#####params#####
+# zget
+##### params #####
 *key*
 
 *member*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zget('login', 'zhangsan'); //1
 ```
 
-#zincr
-#####params#####
+# zincr
+##### params #####
 *key*
 
 *member*
 
 *score*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zincr('login', 'zhangsan', 1);//2
 ```
 * 返回新的值
 
-#zsize
-#####params#####
+# zsize
+##### params #####
 *key*
 
 *member*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zget('login'); //1
 ```
 
-#zlist zrlist
-#####params#####
+# zlist zrlist
+##### params #####
 *key_start_name* 可传递空 -inf
 
 *key_end_name* 可传递空 +inf
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->zlist('', '', 100);
@@ -523,19 +523,19 @@ $ssdb_handle->zrlist('', '', 100);
 ```
 * 返回(key_start_name, key_end_name]的key数组
 
-#zexists
-#####params#####
+# zexists
+##### params #####
 *key*
 
 *member*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->zexists('login', 'zhangsan'); //true
 ```
 
-#zkeys
-#####params#####
+# zkeys
+##### params #####
 *key*
 
 *member_start_name* 可传递空
@@ -545,7 +545,7 @@ $ssdb_handle->zexists('login', 'zhangsan'); //true
 *member_end_score* 可传递空 +inf
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->zkeys('login', '', 0, 100, 100);
@@ -555,8 +555,8 @@ $ssdb_handle->zkeys('login', '', 0, 100, 100);
 * 如果member_start_name不为空, 那么对应权重值大于member_start_score的key, 或者大于member_start_score且对应权重值等于member_start_score的key将被返回.
 * 更多可以参考ssdb-server官网[http://ssdb.io/docs/zh_cn/php/index.html中zcan](http://ssdb.io/docs/zh_cn/php/index.html)的解释
 
-#zscan zrscan
-#####params#####
+# zscan zrscan
+##### params #####
 *key*
 
 *member_start_name* 可传递空
@@ -566,7 +566,7 @@ $ssdb_handle->zkeys('login', '', 0, 100, 100);
 *member_end_score* 可传递空 +inf
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->zscan('login', '', 0, 100, 100);
@@ -574,12 +574,12 @@ $ssdb_handle->zrscan('login', '', 0, 100, 100);
 ```
 * 更多可以参考ssdb-server官网[http://ssdb.io/docs/zh_cn/php/index.html中zcan](http://ssdb.io/docs/zh_cn/php/index.html)的解释
 
-#zrank zrrank
-#####params#####
+# zrank zrrank
+##### params #####
 *key*
 
 *member*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zrank('login', 'zhangsan'); //0
@@ -587,14 +587,14 @@ $ssdb_handle->zrrank('login', 'zhangsan'); //0
 $ssdb_handle->zrank('login', 'none');//NULL
 ```
 
-#zrange zrrange
-#####params#####
+# zrange zrrange
+##### params #####
 *key*
 
 *offset*
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->zrange('login', 0, 100);
@@ -602,213 +602,213 @@ $ssdb_handle->zrrange('login', 0, 100);
 ```
 * 返回[offset, offset+limit)之间key-value数组
 
-#zlear
-#####params#####
+# zlear
+##### params #####
 *key*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->zclear('login');
 ```
 
-#zcount
-#####params#####
+# zcount
+##### params #####
 *key*
 
 *score_start*
 
 *score_end*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zcount('login', 0, 100);
 ```
 * 返回[score_start, score_end]之间数量
 
-#zsum
-#####params#####
+# zsum
+##### params #####
 *key*
 
 *score_start*
 
 *score_end*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zsum('login', 0, 100);
 ```
 * 返回[score_start, score_end]之间score总和
 
-#zavg
-#####params#####
+# zavg
+##### params #####
 *key*
 
 *score_start*
 
 *score_end*
-#####return#####
+##### return #####
 double
 ```
 $ssdb_handle->zavg('login', 0, 100);
 ```
 * 返回[score_start, score_end]之间score平均值
 
-#zremrangebyscore
-#####params#####
+# zremrangebyscore
+##### params #####
 *key*
 
 *score_start*
 
 *score_end*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zremrangebyscore('login', 0, 100);
 ```
 * 删除[score_start, score_end]之间member
 
-#zremrangebyrank
-#####params#####
+# zremrangebyrank
+##### params #####
 *key*
 
 *offset_start*
 
 *offset_end*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zremrangebyrank('login', 0, 100);
 ```
 * 删除[offset_start, offset_end]之间member
 
-#multi_zset
-#####params#####
+# multi_zset
+##### params #####
 *key_var_arr*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->multi_zset('login', array('lisi' => 1, 'wangwu' => 2));
 ```
 
-#multi_zget
-#####params#####
+# multi_zget
+##### params #####
 *key_arr*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->multi_zget('login', array('lisi', 'wangwu', 'none')); // array('lisi' => 1, 'wangwu' => 2)
 ```
 * 如果某个key不存在, 则它不会出现在返回数组中
 
-#multi_zdel
-#####params#####
+# multi_zdel
+##### params #####
 *key_arr*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->multi_zdel('login', array('wangwu', 'none')); //1
 ```
 
-#zpop_front
-#####params#####
+# zpop_front
+##### params #####
 *key*
 
 *size* 可选填 默认1
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zpop_front('login');
 ```
 
-#zpop_back
-#####params#####
+# zpop_back
+##### params #####
 *key*
 
 *size* 可选填 默认1
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->zpop_back('login');
 ```
 
-#hset
-#####params#####
+# hset
+##### params #####
 *hash_key*
 
 *key*
 
 *value*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->hset('news', 'version', '1.0.0');
 ```
 
-#hget
-#####params#####
+# hget
+##### params #####
 *hash_key*
 
 *key*
-#####return#####
+##### return #####
 string or NULL
 ```
 $ssdb_handle->hget('news', 'version');//1.0.0
 ```
 
-#hdel
-#####params#####
+# hdel
+##### params #####
 *hash_key*
 
 *key*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->hdel('news', 'version');
 ```
 
-#hincr
-#####params#####
+# hincr
+##### params #####
 *hash_key*
 
 *key*
 
 *incr_value* 可选 默认1
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->hincr('news', 'hits');
 $ssdb_handle->hincr('news', 'hits', 1);
 ```
 
-#hexists
-#####params#####
+# hexists
+##### params #####
 *hash_key*
 
 *key*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->hexists('news', 'hits'); //true
 $ssdb_handle->hexists('news', 'top'); //false
 ```
 
-#hsize
-#####params#####
+# hsize
+##### params #####
 *hash_key*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->hsize('news');//1
 ```
 
-#hlist hrlist
-#####params#####
+# hlist hrlist
+##### params #####
 *key_start_name* 可传递空 -inf
 
 *key_end_name* 可传递空 +inf
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->hlist('', '', 100);
@@ -816,8 +816,8 @@ $ssdb_handle->hrlist('', '', 100);
 ```
 * 返回(key_start_name, key_end_name]的key数组
 
-#hkeys
-#####params#####
+# hkeys
+##### params #####
 *hask_key*
 
 *key_start_name* 可传递空 -inf
@@ -825,33 +825,33 @@ $ssdb_handle->hrlist('', '', 100);
 *key_end_name* 可传递空 +inf
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->hkeys('new', '', '', 100);
 ```
 * 返回(key_start_name, key_end_name]的key数组
 
-#hgetall
-#####params#####
+# hgetall
+##### params #####
 *hash_key*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->hgetall('news');
 ```
 
-#hclear
-#####params#####
+# hclear
+##### params #####
 *hash_key*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->hclear('news');
 ```
 
-#hscan hrscan
-#####params#####
+# hscan hrscan
+##### params #####
 *hash_key*
 
 *key_start_name* 可传递空 -inf
@@ -859,7 +859,7 @@ $ssdb_handle->hclear('news');
 *key_end_name* 可传递空 +inf
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->hscan('login', '', '', 100);
@@ -867,19 +867,19 @@ $ssdb_handle->hrscan('login', '', '', 100);
 ```
 * 列出hash中key处于区间(key_start_name, key_end_name]的key-value数组
 
-#multi_hset
-#####params#####
+# multi_hset
+##### params #####
 *key_var_arr*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->multi_zset('news', array('version' => '1.0.0', 'author' => 'xingqiba'));
 ```
 
-#multi_hget
-#####params#####
+# multi_hget
+##### params #####
 *key_arr*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->multi_zget('news', array('version', 'none')); // array('version' => '1.0.0')
@@ -887,25 +887,25 @@ $ssdb_handle->multi_zget('news', array('version', 'none')); // array('version' =
 * 如果某个key不存在, 则它不会出现在返回数组中
 
 #multi_hdel
-#####params#####
+##### params #####
 *key_arr*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->multi_zdel('news', array('author', 'none')); //1
 ```
 
-#qsize
-#####params#####
+# qsize
+##### params #####
 *key*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->qsize('queue');//0
 ```
 
-#qlist qrlist
-#####params#####
+# qlist qrlist
+##### params #####
 *key*
 
 *key_start_name* 可传递空 -inf
@@ -913,7 +913,7 @@ $ssdb_handle->qsize('queue');//0
 *key_end_name* 可传递空 +inf
 
 *limit*
-#####return#####
+##### return #####
 array
 ```
 $ssdb_handle->qlist('new', '', '', 100);
@@ -921,21 +921,21 @@ $ssdb_handle->qrlist('new', '', '', 100);
 ```
 * 返回(key_start_name, key_end_name]的key数组
 
-#qclear
-#####params#####
+# qclear
+##### params #####
 *key*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->qclear('queue');//0
 ```
 
-#qpush qpush_back
-#####params#####
+# qpush qpush_back
+##### params #####
 *key*
 
 *value*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->qpush('queue', 'zhangsan');
@@ -945,12 +945,12 @@ $ssdb_handle->qpush_back('queue', array('lisi', 'wangwu'));
 ```
 * 往队列的尾部添加一个或者多个元素
 
-#qpush_front
-#####params#####
+# qpush_front
+##### params #####
 *key*
 
 *value*
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->qpush_front('queue', 'zhangsan');
@@ -958,12 +958,12 @@ $ssdb_handle->qpush_front('queue', array('lisi', 'wangwu'));
 ```
 * 往队列的尾部添加一个或者多个元素
 
-#qpop qpop_back
-#####params#####
+# qpop qpop_back
+##### params #####
 *key*
 
 *size* 可选填 默认返回1个
-#####return#####
+##### return #####
 string or array
 ```
 $ssdb_handle->qpop('queue'); //返回string类型
@@ -974,12 +974,12 @@ $ssdb_handle->qpop_back('queue', 2);
 ```
 * 从队列尾部弹出最后一个或者多个元素
 
-#qpop_front
-#####params#####
+# qpop_front
+##### params #####
 *key*
 
 *size* 可选填 默认返回1个
-#####return#####
+##### return #####
 string or array
 ```
 $ssdb_handle->qpop_front('queue'); //返回string类型
@@ -988,32 +988,32 @@ $ssdb_handle->qpop_front('queue', 2);
 ```
 * 从队列头部删除多个元素
 
-#qfront
-#####params#####
+# qfront
+##### params #####
 *key*
-#####return#####
+##### return #####
 string or NULL
 ```
 $ssdb_handle->qfront('queue');
 ```
 * 返回队列的第一个元素 
 
-#qback
-#####params#####
+# qback
+##### params #####
 *key*
-#####return#####
+##### return #####
 string or NULL
 ```
 $ssdb_handle->qback('queue');
 ```
 * 返回队列的最后一个元素
 
-#qget
-#####params#####
+# qget
+##### params #####
 *key*
 
 *offset* 可选填 默认0
-#####return#####
+##### return #####
 string or NULL
 ```
 $ssdb_handle->qget('queue');
@@ -1021,25 +1021,25 @@ $ssdb_handle->qget('queue', 1);
 ```
 * 返回指定位置的元素
 
-#qset
-#####params#####
+# qset
+##### params #####
 *key*
 
 *offset*
 
 *value*
-#####return#####
+##### return #####
 bool
 ```
 $ssdb_handle->qset('queue', 0, 'finish');
 ```
 
-#qtrim_front
-#####params#####
+# qtrim_front
+##### params #####
 *key*
 
 *size* 可选填 默认1
-#####return#####
+##### return #####
 long
 ```
 $ssdb_handle->qtrim_front('queue');
@@ -1047,12 +1047,12 @@ $ssdb_handle->qtrim_front('queue', 2);
 ```
 * 从队列头部删除多个元素
 
-#qtrim_back
-#####params#####
+# qtrim_back
+##### params #####
 *key*
 
 *size* 可选填 默认1
-#####return#####
+##### return #####
 long
 ```php
 $ssdb_handle->qtrim_back('queue');
@@ -1061,7 +1061,7 @@ $ssdb_handle->qtrim_back('queue', 2);
 * 从队列尾部删除多个元素
 
 # geo_set
-#####params#####
+##### params #####
 *key*
 
 *member*
@@ -1069,25 +1069,25 @@ $ssdb_handle->qtrim_back('queue', 2);
 *latitude*
 
 *longitude*
-#####return#####
+##### return #####
 long
 ```php
 $ssdb_handle->geo_set('geo_test', 'b', 31.196456, 121.515778);
 ```
 
 # geo_get
-#####params#####
+##### params #####
 *key*
 
 *member*
-#####return#####
+##### return #####
 array
 ```php
 $ssdb_handle->geo_get('geo_test', 'b');
 ```
 
 # geo_neighbour
-#####params#####
+##### params #####
 *key*
 
 *member*
@@ -1099,7 +1099,7 @@ default all
 
 *zscan_limit*
 default 2000
-#####return#####
+##### return #####
 array
 ```php
 $ssdb_handle->geo_neighbour('geo_test', 'b', 1000);
@@ -1107,7 +1107,7 @@ $ssdb_handle->geo_neighbour('geo_test', 'b', 1000, 3);
 ```
 
 # geo_radius
-#####params#####
+##### params #####
 *key*
 
 *latitude*
@@ -1121,7 +1121,7 @@ default all
 
 *zscan_limit*
 default 2000
-#####return#####
+##### return #####
 array
 ```php
 $ssdb_handle->geo_radius('geo_test', 31.196456, 121.515778, 1000);
@@ -1129,34 +1129,34 @@ $ssdb_handle->geo_radius('geo_test', 31.196456, 121.515778, 1000, 3);
 ```
 
 # geo_del
-#####params#####
+##### params #####
 *key*
 
 *member*
-#####return#####
+##### return #####
 boolean
 ```php
 $ssdb_handle->geo_del('geo_test', 'b');
 ```
 
 # geo_clear
-#####params#####
+##### params #####
 *key*
 
-#####return#####
+##### return #####
 boolean
 ```php
 $ssdb_handle->geo_del('geo_test');
 ```
 
 # geo_distance
-#####params#####
+##### params #####
 *key*
 
 *member*
 
 *member*
-#####return#####
+##### return #####
 double
 ```php
 $ssdb_handle->geo_distance('geo_test', 'a', 'b');
