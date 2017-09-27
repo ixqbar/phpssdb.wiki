@@ -38,7 +38,7 @@
    * [multi_del](#multi_del)
 3. [hash]
 	* [hset](#hset)
-	* [hset](#hget)
+	* [hget](#hget)
 	* [hdel](#hdel)
 	* [hincr](#hincr)
 	* [hexists](#hexists)
